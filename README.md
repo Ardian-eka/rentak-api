@@ -4,6 +4,7 @@ REST API untuk aplikasi penyewaan mobil **Rentak**, dibuat sebagai backend tugas
 
 - **Teknologi:** Node.js, Express 5, PostgreSQL, JWT (Bearer token), bcrypt
 - **Hosting:** Vercel (serverless) + Neon (PostgreSQL)
+- **Aplikasi web (Flutter):** https://rentak-api.vercel.app
 - **Base URL:** `https://rentak-api.vercel.app/api` (cek: [/api/health](https://rentak-api.vercel.app/api/health))
 
 ## Anggota dan resource
@@ -317,7 +318,17 @@ rentak-api/
 │   ├── services/biaya.js     # perhitungan biaya dan denda telat
 │   └── utils/                # validasi, format respons, URL gambar
 ├── postman/                  # koleksi Postman
+├── public/                   # hasil `flutter build web` aplikasi Rentak (dibuka di alamat utama)
 └── scripts/reset-db.js       # reset data ke kondisi awal
+```
+
+## Memperbarui aplikasi web
+
+Aplikasi Flutter versi web disajikan dari folder `public/`. Setelah kode Flutter berubah:
+
+```bash
+cd rentak && flutter build web --release
+# salin isi build/web ke folder public/ di repo ini (tanpa file *.symbols), lalu commit dan push
 ```
 
 ## Menjalankan di laptop
