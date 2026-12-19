@@ -1,0 +1,2078 @@
+{
+  "info": {
+    "name": "Rentak API",
+    "description": "REST API penyewaan mobil Rentak. Jalankan request Auth > Login dulu; token otomatis tersimpan di variabel {{token}}. Ganti variabel base_url dengan URL hosting.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://rentak-api.vercel.app"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "mobil_id",
+      "value": "1"
+    },
+    {
+      "key": "merek_id",
+      "value": "1"
+    },
+    {
+      "key": "kategori_id",
+      "value": "1"
+    },
+    {
+      "key": "pelanggan_id",
+      "value": "1"
+    },
+    {
+      "key": "sopir_id",
+      "value": "1"
+    },
+    {
+      "key": "cabang_id",
+      "value": "1"
+    },
+    {
+      "key": "penyewaan_id",
+      "value": "1"
+    },
+    {
+      "key": "pembayaran_id",
+      "value": "1"
+    },
+    {
+      "key": "promo_id",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"ardian@rentak.id\",\n  \"password\": \"rentak123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.success) {",
+                  "  pm.collectionVariables.set('token', json.data.token);",
+                  "}",
+                  "pm.test('Login berhasil', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Pengguna Baru\",\n  \"email\": \"baru@rentak.id\",\n  \"password\": \"rahasia123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Profil (me)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/auth/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "me"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Perpanjang token",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/auth/refresh",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "refresh"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.success) pm.collectionVariables.set('token', json.data.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/auth/logout",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "logout"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lainnya",
+      "item": [
+        {
+          "name": "Info API",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Health check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/health",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "health"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Galeri foto mobil (Wikimedia Commons)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/gambar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "gambar"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mobil (Ardian)",
+      "item": [
+        {
+          "name": "Daftar mobil",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/mobil",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "mobil"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Daftar mobil (cari + halaman)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/mobil?q=&page=1&limit=10",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "mobil"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": ""
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Detail mobil",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/mobil/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "mobil",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Tambah mobil",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mobil",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "mobil"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Model Y\",\n  \"merek_id\": 1,\n  \"kategori_id\": 8,\n  \"cabang_id\": 1,\n  \"plat_nomor\": \"D 9999 XYZ\",\n  \"tahun\": 2025,\n  \"warna\": \"Putih\",\n  \"transmisi\": \"Otomatis\",\n  \"kapasitas\": 5,\n  \"bahan_bakar\": \"Listrik\",\n  \"harga_per_hari\": 1500000,\n  \"status\": \"Tersedia\",\n  \"gambar\": \"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/2023_Honda_HR-V_Advance_i-MMD_CVT_1.5.jpg/960px-2023_Honda_HR-V_Advance_i-MMD_CVT_1.5.jpg\",\n  \"deskripsi\": \"Mobil listrik keluarga\",\n  \"denda_per_jam\": 150000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.success) pm.collectionVariables.set('mobil_id', json.data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ubah mobil (PUT, semua field)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mobil/{{mobil_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "mobil",
+                "{{mobil_id}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Model Y\",\n  \"merek_id\": 1,\n  \"kategori_id\": 8,\n  \"cabang_id\": 1,\n  \"plat_nomor\": \"D 9999 XYZ\",\n  \"tahun\": 2025,\n  \"warna\": \"Putih\",\n  \"transmisi\": \"Otomatis\",\n  \"kapasitas\": 5,\n  \"bahan_bakar\": \"Listrik\",\n  \"harga_per_hari\": 1450000,\n  \"status\": \"Tersedia\",\n  \"gambar\": \"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/2023_Honda_HR-V_Advance_i-MMD_CVT_1.5.jpg/960px-2023_Honda_HR-V_Advance_i-MMD_CVT_1.5.jpg\",\n  \"deskripsi\": \"Mobil listrik keluarga\",\n  \"denda_per_jam\": 150000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Ubah mobil (PATCH, sebagian)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mobil/{{mobil_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "mobil",
+                "{{mobil_id}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"harga_per_hari\": 1450000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Hapus mobil",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/mobil/{{mobil_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "mobil",
+                "{{mobil_id}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Merek (Ardian)",
+      "item": [
+        {
+          "name": "Daftar merek",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/merek",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "merek"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Daftar merek (cari + halaman)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/merek?q=&page=1&limit=10",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "merek"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": ""
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Detail merek",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/merek/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "merek",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Tambah merek",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/merek",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "merek"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Tesla\",\n  \"negara_asal\": \"Amerika Serikat\",\n  \"deskripsi\": \"Mobil listrik\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.success) pm.collectionVariables.set('merek_id', json.data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ubah merek (PUT, semua field)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/merek/{{merek_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "merek",
+                "{{merek_id}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Tesla\",\n  \"negara_asal\": \"AS\",\n  \"deskripsi\": \"Mobil listrik\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Ubah merek (PATCH, sebagian)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/merek/{{merek_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "merek",
+                "{{merek_id}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"negara_asal\": \"AS\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Hapus merek",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/merek/{{merek_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "merek",
+                "{{merek_id}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Kategori (Ardian)",
+      "item": [
+        {
+          "name": "Daftar kategori",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/kategori",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "kategori"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Daftar kategori (cari + halaman)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/kategori?q=&page=1&limit=10",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "kategori"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": ""
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Detail kategori",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/kategori/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "kategori",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Tambah kategori",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/kategori",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "kategori"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Convertible\",\n  \"deskripsi\": \"Mobil atap terbuka\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.success) pm.collectionVariables.set('kategori_id', json.data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ubah kategori (PUT, semua field)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/kategori/{{kategori_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "kategori",
+                "{{kategori_id}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Convertible\",\n  \"deskripsi\": \"Atap bisa dibuka\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Ubah kategori (PATCH, sebagian)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/kategori/{{kategori_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "kategori",
+                "{{kategori_id}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"deskripsi\": \"Atap bisa dibuka\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Hapus kategori",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/kategori/{{kategori_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "kategori",
+                "{{kategori_id}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pelanggan (Rafi)",
+      "item": [
+        {
+          "name": "Daftar pelanggan",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/pelanggan",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pelanggan"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Daftar pelanggan (cari + halaman)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/pelanggan?q=&page=1&limit=10",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pelanggan"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": ""
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Detail pelanggan",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/pelanggan/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pelanggan",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Tambah pelanggan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/pelanggan",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pelanggan"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Tester\",\n  \"nik\": \"3273000000000099\",\n  \"telepon\": \"0812-0000-0099\",\n  \"email\": \"tester@contoh.id\",\n  \"alamat\": \"Bandung\",\n  \"no_sim\": \"990101000099\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.success) pm.collectionVariables.set('pelanggan_id', json.data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ubah pelanggan (PUT, semua field)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/pelanggan/{{pelanggan_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pelanggan",
+                "{{pelanggan_id}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Tester\",\n  \"nik\": \"3273000000000099\",\n  \"telepon\": \"0812-9999-0000\",\n  \"email\": \"tester@contoh.id\",\n  \"alamat\": \"Bandung\",\n  \"no_sim\": \"990101000099\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Ubah pelanggan (PATCH, sebagian)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/pelanggan/{{pelanggan_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pelanggan",
+                "{{pelanggan_id}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"telepon\": \"0812-9999-0000\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Hapus pelanggan",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/pelanggan/{{pelanggan_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pelanggan",
+                "{{pelanggan_id}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sopir (Rafi)",
+      "item": [
+        {
+          "name": "Daftar sopir",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/sopir",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "sopir"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Daftar sopir (cari + halaman)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/sopir?q=&page=1&limit=10",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "sopir"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": ""
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Detail sopir",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/sopir/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "sopir",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Tambah sopir",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/sopir",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "sopir"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Sopir Baru\",\n  \"telepon\": \"0812-1234-5678\",\n  \"no_sim\": \"990101990099\",\n  \"tarif_per_hari\": 180000,\n  \"pengalaman_tahun\": 3,\n  \"status\": \"Tersedia\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.success) pm.collectionVariables.set('sopir_id', json.data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ubah sopir (PUT, semua field)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/sopir/{{sopir_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "sopir",
+                "{{sopir_id}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Sopir Baru\",\n  \"telepon\": \"0812-1234-5678\",\n  \"no_sim\": \"990101990099\",\n  \"tarif_per_hari\": 180000,\n  \"pengalaman_tahun\": 3,\n  \"status\": \"Cuti\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Ubah sopir (PATCH, sebagian)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/sopir/{{sopir_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "sopir",
+                "{{sopir_id}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Cuti\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Hapus sopir",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/sopir/{{sopir_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "sopir",
+                "{{sopir_id}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cabang (Rafi)",
+      "item": [
+        {
+          "name": "Daftar cabang",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/cabang",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cabang"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Daftar cabang (cari + halaman)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/cabang?q=&page=1&limit=10",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cabang"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": ""
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Detail cabang",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/cabang/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cabang",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Tambah cabang",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/cabang",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cabang"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Rentak Malang\",\n  \"kota\": \"Malang\",\n  \"alamat\": \"Jl. Ijen No. 1\",\n  \"telepon\": \"0341-123456\",\n  \"jam_buka\": \"08.00 - 21.00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.success) pm.collectionVariables.set('cabang_id', json.data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ubah cabang (PUT, semua field)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/cabang/{{cabang_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cabang",
+                "{{cabang_id}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Rentak Malang\",\n  \"kota\": \"Malang\",\n  \"alamat\": \"Jl. Ijen No. 1\",\n  \"telepon\": \"0341-123456\",\n  \"jam_buka\": \"24 jam\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Ubah cabang (PATCH, sebagian)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/cabang/{{cabang_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cabang",
+                "{{cabang_id}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jam_buka\": \"24 jam\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Hapus cabang",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/cabang/{{cabang_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cabang",
+                "{{cabang_id}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Penyewaan (Ayesha)",
+      "item": [
+        {
+          "name": "Daftar penyewaan",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/penyewaan",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "penyewaan"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Daftar penyewaan (cari + halaman)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/penyewaan?q=&page=1&limit=10",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "penyewaan"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": ""
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Detail penyewaan",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/penyewaan/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "penyewaan",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Tambah penyewaan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/penyewaan",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "penyewaan"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pelanggan_id\": 1,\n  \"mobil_id\": 1,\n  \"sopir_id\": 1,\n  \"promo_id\": 3,\n  \"tanggal_mulai\": \"2027-01-10\",\n  \"tanggal_selesai\": \"2027-01-13\",\n  \"status\": \"Dipesan\",\n  \"catatan\": \"Contoh\",\n  \"jam_terlambat\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.success) pm.collectionVariables.set('penyewaan_id', json.data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ubah penyewaan (PUT, semua field)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/penyewaan/{{penyewaan_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "penyewaan",
+                "{{penyewaan_id}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pelanggan_id\": 1,\n  \"mobil_id\": 1,\n  \"sopir_id\": 1,\n  \"promo_id\": 3,\n  \"tanggal_mulai\": \"2027-01-10\",\n  \"tanggal_selesai\": \"2027-01-13\",\n  \"status\": \"Berjalan\",\n  \"catatan\": \"Contoh\",\n  \"jam_terlambat\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Ubah penyewaan (PATCH, sebagian)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/penyewaan/{{penyewaan_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "penyewaan",
+                "{{penyewaan_id}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Berjalan\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Catat pengembalian terlambat (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Selesai\",\n  \"jam_terlambat\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/penyewaan/{{penyewaan_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "penyewaan",
+                "{{penyewaan_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Hapus penyewaan",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/penyewaan/{{penyewaan_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "penyewaan",
+                "{{penyewaan_id}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pembayaran (Ayesha)",
+      "item": [
+        {
+          "name": "Daftar pembayaran",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/pembayaran",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pembayaran"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Daftar pembayaran (cari + halaman)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/pembayaran?q=&page=1&limit=10",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pembayaran"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": ""
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Detail pembayaran",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/pembayaran/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pembayaran",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Tambah pembayaran",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/pembayaran",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pembayaran"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"penyewaan_id\": 1,\n  \"tanggal_bayar\": \"2027-01-10\",\n  \"jumlah\": 100000,\n  \"metode\": \"QRIS\",\n  \"status\": \"Lunas\",\n  \"keterangan\": \"Uang muka\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.success) pm.collectionVariables.set('pembayaran_id', json.data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ubah pembayaran (PUT, semua field)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/pembayaran/{{pembayaran_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pembayaran",
+                "{{pembayaran_id}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"penyewaan_id\": 1,\n  \"tanggal_bayar\": \"2027-01-10\",\n  \"jumlah\": 100000,\n  \"metode\": \"QRIS\",\n  \"status\": \"Menunggu\",\n  \"keterangan\": \"Uang muka\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Ubah pembayaran (PATCH, sebagian)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/pembayaran/{{pembayaran_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pembayaran",
+                "{{pembayaran_id}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Menunggu\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Hapus pembayaran",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/pembayaran/{{pembayaran_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pembayaran",
+                "{{pembayaran_id}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Promo (Ayesha)",
+      "item": [
+        {
+          "name": "Daftar promo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/promo",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "promo"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Daftar promo (cari + halaman)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/promo?q=&page=1&limit=10",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "promo"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": ""
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Detail promo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/promo/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "promo",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Tambah promo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/promo",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "promo"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kode\": \"TESBARU\",\n  \"nama\": \"Promo Tes\",\n  \"diskon_persen\": 15,\n  \"berlaku_mulai\": \"2026-12-01\",\n  \"berlaku_sampai\": \"2027-12-31\",\n  \"aktif\": true,\n  \"deskripsi\": \"Contoh promo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.success) pm.collectionVariables.set('promo_id', json.data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ubah promo (PUT, semua field)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/promo/{{promo_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "promo",
+                "{{promo_id}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kode\": \"TESBARU\",\n  \"nama\": \"Promo Tes\",\n  \"diskon_persen\": 15,\n  \"berlaku_mulai\": \"2026-12-01\",\n  \"berlaku_sampai\": \"2027-12-31\",\n  \"aktif\": false,\n  \"deskripsi\": \"Contoh promo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Ubah promo (PATCH, sebagian)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/promo/{{promo_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "promo",
+                "{{promo_id}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"aktif\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Hapus promo",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/promo/{{promo_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "promo",
+                "{{promo_id}}"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
