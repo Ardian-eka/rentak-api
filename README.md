@@ -5,7 +5,7 @@ REST API untuk aplikasi penyewaan mobil **Rentak**, dibuat sebagai backend tugas
 - **Teknologi:** Node.js, Express 5, PostgreSQL, JWT (Bearer token), bcrypt
 - **Hosting:** Vercel (serverless) + Neon (PostgreSQL)
 - **Aplikasi web (Flutter, untuk admin):** https://rentak-api.vercel.app
-- **Katalog untuk pelanggan (tanpa login):** https://rentak-api.vercel.app/katalog
+- **Katalog untuk pelanggan (tanpa login):** https://rentak-api.vercel.app/katalog. Tombol **Booking** langsung membuka WhatsApp admin (0813-2509-0376) dengan pesan yang sudah terisi; nomornya diatur di konstanta `NOMOR_WA` pada `public/katalog/index.html`.
 - **Base URL:** `https://rentak-api.vercel.app/api` (cek: [/api/health](https://rentak-api.vercel.app/api/health))
 
 ## Anggota dan resource

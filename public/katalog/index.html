@@ -11,7 +11,7 @@
   :root {
     --primer: #0F766E; --primer-tua: #115E59; --primer-muda: #CCFBF1;
     --aksen: #F59E0B; --teks: #0F172A; --abu: #64748B; --garis: #E2E8F0;
-    --latar: #F6F8F7; --kartu: #FFFFFF; --merah: #B91C1C;
+    --latar: #F6F8F7; --kartu: #FFFFFF; --merah: #B91C1C; --wa: #16A34A; --wa-tua: #15803D;
     --radius: 16px; --bayang: 0 1px 2px rgba(15,23,42,.06), 0 4px 16px rgba(15,23,42,.06);
   }
   * { box-sizing: border-box; }
@@ -58,9 +58,12 @@
   .judul-bagian h2 { margin: 0; font-size: 24px; letter-spacing: -.02em; }
   .judul-bagian span { color: var(--abu); font-size: 14px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
-  .kartu { background: var(--kartu); border-radius: var(--radius); overflow: hidden; box-shadow: var(--bayang); display: flex; flex-direction: column; cursor: pointer; transition: transform .15s, box-shadow .15s; border: 0; padding: 0; text-align: left; font: inherit; color: inherit; }
+  .kartu { background: var(--kartu); border-radius: var(--radius); overflow: hidden; box-shadow: var(--bayang); display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s; }
   .kartu:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(15,23,42,.06), 0 12px 28px rgba(15,23,42,.10); }
-  .kartu:focus-visible { outline: 3px solid var(--aksen); }
+  .buka { display: flex; flex-direction: column; flex: 1; border: 0; padding: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+  .buka:focus-visible { outline: 3px solid var(--aksen); outline-offset: -3px; }
+  .aksi { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 16px 16px; }
+  .aksi .tombol { height: 40px; font-size: 14px; padding: 0 10px; }
   .foto { position: relative; aspect-ratio: 16 / 10; background: #E2E8F0; overflow: hidden; min-height: 0; flex: none; }
   .foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
   .lencana { position: absolute; top: 10px; left: 10px; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #DCFCE7; color: #166534; }
@@ -122,6 +125,18 @@
   .tombol { display: inline-flex; justify-content: center; align-items: center; gap: 8px; height: 48px; border-radius: 12px; border: 0; font-weight: 700; font-size: 15px; cursor: pointer; text-decoration: none; padding: 0 18px; }
   .tombol.utama { background: var(--primer); color: #fff; }
   .tombol.utama:hover { background: var(--primer-tua); }
+  .tombol.garis { background: #fff; border: 1px solid var(--garis); color: var(--teks); }
+  .tombol.garis:hover { background: var(--latar); }
+  .tombol.wa { background: var(--wa); color: #fff; }
+  .tombol.wa:hover { background: var(--wa-tua); }
+  .tombol svg { width: 18px; height: 18px; flex: none; }
+  .hero .tombol.wa { margin-top: 20px; }
+  .wa-mengambang { position: fixed; right: 16px; bottom: 16px; z-index: 30; display: inline-flex; align-items: center; gap: 8px; height: 52px; padding: 0 18px; border-radius: 999px; background: var(--wa); color: #fff; font-weight: 700; text-decoration: none; box-shadow: 0 8px 24px rgba(22,163,74,.35); }
+  .wa-mengambang:hover { background: var(--wa-tua); }
+  .wa-mengambang svg { width: 22px; height: 22px; }
+  @media (max-width: 640px) { .wa-mengambang span { display: none; } .wa-mengambang { width: 52px; padding: 0; justify-content: center; } }
+  dialog { overflow: auto; }
+  #m-pesan { position: sticky; bottom: 0; background: #fff; padding: 12px 0 4px; display: grid; gap: 8px; }
   .catatan { font-size: 12px; color: var(--abu); margin: 0; }
   .peringatan { font-size: 13px; color: var(--merah); }
 </style>
@@ -138,6 +153,7 @@
       <a href="#mobil">Mobil</a>
       <a href="#cara">Cara sewa</a>
       <a href="#cabang">Cabang</a>
+      <a class="link-wa" href="#" target="_blank" rel="noopener">Hubungi admin</a>
       <a class="admin" href="/">Masuk admin</a>
     </nav>
   </div>
@@ -149,6 +165,7 @@
     <p>Pilih mobil, lihat harga per hari dan aturan denda, lalu hitung perkiraan biaya sewa sebelum memesan.</p>
     <div class="statistik" id="statistik"></div>
     <div id="promo-strip"></div>
+    <div><a class="tombol wa link-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.98 3 3 6.7 3 11.25c0 2.38 1.1 4.52 2.86 6.02L5 21l4.06-1.86c.93.26 1.92.4 2.94.4 5.02 0 9-3.7 9-8.29S17.02 3 12 3zm-4 9.5a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm4 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm4 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>Tanya admin lewat WhatsApp</a></div>
   </div>
 </section>
 
@@ -182,9 +199,9 @@
       <h3>Langkah menyewa</h3>
       <ol class="langkah">
         <li><span>Pilih mobil dan hitung perkiraan biayanya di halaman ini.</span></li>
-        <li><span>Siapkan KTP dan SIM A yang masih berlaku.</span></li>
-        <li><span>Pesan ke cabang terdekat, lalu bayar uang muka 30%.</span></li>
-        <li><span>Ambil mobil di cabang dan kembalikan tepat waktu.</span></li>
+        <li><span>Tekan <b>Booking</b>. WhatsApp admin terbuka dengan pesan yang sudah terisi, tinggal kirim.</span></li>
+        <li><span>Admin mengonfirmasi jadwal, lalu kamu bayar uang muka 30%.</span></li>
+        <li><span>Ambil mobil di cabang dengan KTP dan SIM A, lalu kembalikan tepat waktu.</span></li>
       </ol>
     </div>
     <div class="panel">
@@ -205,9 +222,12 @@
 <footer>
   <div class="wadah">
     <p><b>Rentak</b> adalah proyek Tugas Besar Pemrograman Perangkat Bergerak, Kelompok Rentak (49-03). Data, harga, dan cabang adalah contoh, bukan layanan rental sungguhan.</p>
+    <p>Booking dan pertanyaan: WhatsApp admin <a class="link-wa" href="#" target="_blank" rel="noopener">0813-2509-0376</a>.</p>
     <p>Foto mobil dari <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a> dengan lisensi Creative Commons; nama pembuat ada di setiap foto.</p>
   </div>
 </footer>
+
+<a class="wa-mengambang link-wa" href="#" target="_blank" rel="noopener" aria-label="Chat admin lewat WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.98 3 3 6.7 3 11.25c0 2.38 1.1 4.52 2.86 6.02L5 21l4.06-1.86c.93.26 1.92.4 2.94.4 5.02 0 9-3.7 9-8.29S17.02 3 12 3zm-4 9.5a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm4 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm4 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span>Chat admin</span></a>
 
 <dialog id="modal" aria-labelledby="modal-judul">
   <div class="modal-foto">
@@ -249,8 +269,18 @@
 </dialog>
 
 <script>
-  // Isi dengan nomor WhatsApp rental (format 62...), atau biarkan kosong.
-  const NOMOR_WA = '';
+  // Nomor WhatsApp admin Rentak (format internasional, tanpa 0 di depan): 0813-2509-0376
+  const NOMOR_WA = '6281325090376';
+  const linkWa = (teks) => `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(teks)}`;
+  const IKON_WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.98 3 3 6.7 3 11.25c0 2.38 1.1 4.52 2.86 6.02L5 21l4.06-1.86c.93.26 1.92.4 2.94.4 5.02 0 9-3.7 9-8.29S17.02 3 12 3zm-4 9.5a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm4 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm4 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>';
+
+  // Pesan cepat dari tombol Booking di kartu (pelanggan tinggal melengkapi)
+  function teksCepat(m) {
+    const tersedia = m.status === 'Tersedia';
+    return `Halo admin Rentak, saya mau ${tersedia ? 'booking' : 'tanya jadwal'} mobil ${m.merek} ${m.nama} (${m.tahun}, ${rupiah(m.harga_per_hari)}/hari)` +
+      `${m.cabang ? ` di ${m.cabang}` : ''}.${tersedia ? '' : ' Kapan mobil ini bisa disewa?'}\n\n` +
+      'Nama: \nTanggal mulai: \nLama sewa (hari): \nPakai sopir: ya / tidak';
+  }
 
   const rupiah = (n) => 'Rp' + Math.round(n).toLocaleString('id-ID');
   const el = (id) => document.getElementById(id);
@@ -293,7 +323,8 @@
     daftar = daftar.slice().sort(urut);
     el('jumlah').textContent = `${daftar.length} mobil`;
     el('grid').innerHTML = daftar.length ? daftar.map((m) => `
-      <button class="kartu ${m.status === 'Tersedia' ? '' : 'tidak-tersedia'}" data-id="${m.id}" aria-label="Lihat ${esc(m.merek)} ${esc(m.nama)}">
+      <article class="kartu ${m.status === 'Tersedia' ? '' : 'tidak-tersedia'}">
+        <button class="buka" data-id="${m.id}" aria-label="Lihat detail ${esc(m.merek)} ${esc(m.nama)}">
         <div class="foto">
           <img src="${esc(m.gambar)}" alt="${esc(m.merek)} ${esc(m.nama)}" loading="lazy">
           ${lencana(m.status)}
@@ -307,7 +338,12 @@
             <div class="denda">Denda telat<br>${rupiah(m.denda_per_jam)}/jam</div>
           </div>
         </div>
-      </button>`).join('') : '<div class="kosong">Tidak ada mobil yang cocok. Coba ubah pencarian atau kategori.</div>';
+        </button>
+        <div class="aksi">
+          <button class="tombol garis" data-id="${m.id}">Hitung biaya</button>
+          <a class="tombol wa" href="${linkWa(teksCepat(m))}" target="_blank" rel="noopener">${IKON_WA}${m.status === 'Tersedia' ? 'Booking' : 'Tanya jadwal'}</a>
+        </div>
+      </article>`).join('') : '<div class="kosong">Tidak ada mobil yang cocok. Coba ubah pencarian atau kategori.</div>';
   }
 
   function renderChips() {
@@ -368,16 +404,23 @@
       baris('Perkiraan total', rupiah(subtotal - diskon), 'total') +
       baris('Uang muka 30%', rupiah((subtotal - diskon) * 0.3)) + catatanPromo;
 
-    const teks = `Halo Rentak, saya ingin menyewa ${m.merek} ${m.nama} (${m.tahun})` +
-      (mulai ? ` mulai ${tanggal(mulai)}` : '') + ` selama ${lama} hari` +
-      (sopir ? ' dengan sopir' : ' lepas kunci') + (promo && diskon ? ` dengan kode promo ${promo.kode}` : '') +
-      `. Perkiraan total ${rupiah(subtotal - diskon)}. Apakah tersedia?`;
+    const total = subtotal - diskon;
     const bisaPesan = m.status === 'Tersedia';
-    el('m-pesan').innerHTML = !bisaPesan
-      ? `<p class="peringatan">Mobil ini sedang ${m.status === 'Disewa' ? 'disewa' : 'dalam perawatan'}. Pilih mobil lain atau tanyakan jadwal ke cabang.</p>`
-      : NOMOR_WA
-        ? `<a class="tombol utama" style="width:100%" target="_blank" rel="noopener" href="https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(teks)}">Pesan lewat WhatsApp</a>`
-        : `<p class="catatan">Untuk memesan, datang ke <b>${esc(m.cabang || 'cabang terdekat')}</b>${m.kota ? ` (${esc(m.kota)})` : ''} dengan membawa KTP dan SIM A.</p>`;
+    const baris2 = [
+      `Mobil: ${m.merek} ${m.nama} (${m.tahun})`,
+      m.cabang ? `Cabang: ${m.cabang}` : null,
+      mulai ? `Mulai: ${tanggal(mulai)}` : null,
+      `Lama sewa: ${lama} hari`,
+      `Sopir: ${sopir ? 'ya' : 'tidak (lepas kunci)'}`,
+      promo && diskon ? `Promo: ${promo.kode} (diskon ${promo.diskon_persen}%)` : null,
+      `Perkiraan total: ${rupiah(total)}`,
+    ].filter(Boolean).join('\n');
+    const teks = bisaPesan
+      ? `Halo admin Rentak, saya mau booking:\n${baris2}\n\nNama: `
+      : `Halo admin Rentak, mobil ${m.merek} ${m.nama} sedang ${m.status === 'Disewa' ? 'disewa' : 'perawatan'}. Kapan bisa dibooking? Rencana saya:\n${baris2}\n\nNama: `;
+    el('m-pesan').innerHTML =
+      (bisaPesan ? '' : `<p class="peringatan" style="margin:0">Mobil ini sedang ${m.status === 'Disewa' ? 'disewa' : 'dalam perawatan'}. Tanyakan jadwalnya ke admin.</p>`) +
+      `<a class="tombol wa" style="width:100%" target="_blank" rel="noopener" href="${linkWa(teks)}">${IKON_WA}${bisaPesan ? `Booking lewat WhatsApp · ${rupiah(total)}` : 'Tanya jadwal lewat WhatsApp'}</a>`;
   }
 
   function bukaModal(id) {
@@ -424,6 +467,7 @@
     }
   }
 
+  document.querySelectorAll('.link-wa').forEach((a) => { a.href = linkWa('Halo admin Rentak, saya mau tanya soal sewa mobil.'); });
   el('cari').addEventListener('input', (e) => { state.cari = e.target.value.trim(); renderGrid(); });
   el('urut').addEventListener('change', (e) => { state.urut = e.target.value; renderGrid(); });
   el('tersedia').addEventListener('change', (e) => { state.tersedia = e.target.checked; renderGrid(); });
@@ -435,8 +479,8 @@
     renderGrid();
   });
   el('grid').addEventListener('click', (e) => {
-    const kartu = e.target.closest('.kartu');
-    if (kartu) bukaModal(kartu.dataset.id);
+    const target = e.target.closest('[data-id]');
+    if (target) bukaModal(target.dataset.id);
   });
   ['f-mulai', 'f-lama', 'f-sopir', 'f-promo'].forEach((id) => el(id).addEventListener('input', hitungModal));
   el('tutup').addEventListener('click', () => el('modal').close());
