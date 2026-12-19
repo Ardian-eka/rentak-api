@@ -1,6 +1,13 @@
 require('dotenv').config({ quiet: true });
+const crypto = require('crypto');
 
 const isProduction = process.env.NODE_ENV === 'production' || Boolean(process.env.VERCEL);
+
+function buatKunciDariDatabase() {
+  const url = process.env.DATABASE_URL || process.env.POSTGRES_URL;
+  if (url) return crypto.createHash('sha256').update(`rentak-jwt:${url}`).digest('hex');
+  return isProduction ? null : 'rahasia-lokal-jangan-dipakai-di-hosting';
+}
 
 module.exports = {
   isProduction,
@@ -10,8 +17,9 @@ module.exports = {
     process.env.DATABASE_URL ||
     process.env.POSTGRES_URL ||
     'postgres://postgres:postgres@localhost:5432/rentak',
-  // Wajib diisi di hosting. Nilai cadangan hanya untuk menjalankan di laptop.
-  jwtSecret: process.env.JWT_SECRET || (isProduction ? null : 'rahasia-lokal-jangan-dipakai-di-hosting'),
+  // Kunci untuk menandatangani token JWT. Kalau JWT_SECRET tidak diisi di hosting,
+  // kunci dibuat otomatis dari DATABASE_URL (yang juga rahasia), jadi tetap aman.
+  jwtSecret: process.env.JWT_SECRET || buatKunciDariDatabase(),
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
   autoSeed: process.env.AUTO_SEED !== 'false',
   // Opsional: paksa base URL untuk link gambar, misalnya https://rentak-api.vercel.app

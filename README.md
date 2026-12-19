@@ -338,7 +338,7 @@ Tabel dan data awal dibuat otomatis saat server pertama kali jalan.
 1. **Upload kode ke GitHub.** Buat repositori baru, misalnya `rentak-api`, lalu upload isi folder ini (tanpa `node_modules` dan `.env`).
 2. **Import ke Vercel.** Login di [vercel.com](https://vercel.com) dengan akun GitHub, pilih **Add New → Project**, lalu import repo `rentak-api`. Framework Preset: **Other**. Klik **Deploy**.
 3. **Buat database.** Di project Vercel, buka tab **Storage → Create Database → Neon (Serverless Postgres)**. Pilih region **Singapore**, lalu sambungkan ke project. `DATABASE_URL` akan terisi otomatis.
-4. **Isi JWT_SECRET.** Buka **Settings → Environment Variables**, tambahkan `JWT_SECRET` berisi teks acak panjang. Contoh cara membuatnya di Terminal Mac: `openssl rand -hex 32`.
+4. **JWT_SECRET (opsional).** Kalau tidak diisi, API membuat kunci token sendiri dari `DATABASE_URL`. Kalau mau mengisi sendiri: **Settings → Environment Variables**, tambahkan `JWT_SECRET` berisi teks acak panjang (`openssl rand -hex 32`).
 5. **Samakan region (disarankan).** Di **Settings → Functions → Function Region**, pilih **Singapore (sin1)** supaya dekat dengan database.
 6. **Redeploy.** Buka **Deployments**, klik titik tiga di deployment terakhir, lalu **Redeploy**.
 7. **Cek.** Buka `https://<nama-project>.vercel.app/api/health`. Kalau muncul `"status": "ok"`, API siap. Tabel dan data awal terisi otomatis pada request pertama.
