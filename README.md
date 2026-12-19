@@ -4,7 +4,7 @@ REST API untuk aplikasi penyewaan mobil **Rentak**, dibuat sebagai backend tugas
 
 - **Teknologi:** Node.js, Express 5, PostgreSQL, JWT (Bearer token), bcrypt
 - **Hosting:** Vercel (serverless) + Neon (PostgreSQL)
-- **Base URL:** `https://<nama-project>.vercel.app/api` (isi setelah deploy)
+- **Base URL:** `https://rentak-api.vercel.app/api` (cek: [/api/health](https://rentak-api.vercel.app/api/health))
 
 ## Anggota dan resource
 
