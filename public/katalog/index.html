@@ -61,8 +61,8 @@
   .kartu { background: var(--kartu); border-radius: var(--radius); overflow: hidden; box-shadow: var(--bayang); display: flex; flex-direction: column; cursor: pointer; transition: transform .15s, box-shadow .15s; border: 0; padding: 0; text-align: left; font: inherit; color: inherit; }
   .kartu:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(15,23,42,.06), 0 12px 28px rgba(15,23,42,.10); }
   .kartu:focus-visible { outline: 3px solid var(--aksen); }
-  .foto { position: relative; aspect-ratio: 16 / 10; background: #E2E8F0; }
-  .foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .foto { position: relative; aspect-ratio: 16 / 10; background: #E2E8F0; overflow: hidden; min-height: 0; flex: none; }
+  .foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
   .lencana { position: absolute; top: 10px; left: 10px; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #DCFCE7; color: #166534; }
   .lencana.disewa { background: #DBEAFE; color: #1E40AF; }
   .lencana.perawatan { background: #E2E8F0; color: #334155; }
@@ -101,8 +101,8 @@
   /* Modal */
   dialog { border: 0; padding: 0; border-radius: 20px; width: min(760px, calc(100vw - 24px)); max-height: calc(100vh - 24px); box-shadow: 0 24px 64px rgba(0,0,0,.25); }
   dialog::backdrop { background: rgba(15,23,42,.55); }
-  .modal-foto { position: relative; aspect-ratio: 16 / 9; background: #E2E8F0; }
-  .modal-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .modal-foto { position: relative; aspect-ratio: 16 / 9; background: #E2E8F0; overflow: hidden; }
+  .modal-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
   .tutup { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); font-size: 22px; cursor: pointer; line-height: 1; }
   .kredit { font-size: 11px; color: var(--abu); padding: 6px 20px 0; }
   .modal-isi { padding: 12px 20px 22px; display: grid; gap: 16px; }
@@ -319,7 +319,7 @@
       <div><b>${rupiah(termurah)}</b><span>harga mulai per hari</span></div>
       <div><b>${data.cabang.length}</b><span>cabang di ${kota.size} kota</span></div>`;
     const top = data.promo[0];
-    el('promo-strip').innerHTML = top ? `<div class="promo-strip">Promo ${esc(top.nama)}: diskon ${top.diskon_persen}% pakai kode <code>${esc(top.kode)}</code></div>` : '';
+    el('promo-strip').innerHTML = top ? `<div class="promo-strip">${esc(top.nama)}: diskon ${top.diskon_persen}% pakai kode <code>${esc(top.kode)}</code></div>` : '';
 
     el('aturan-denda').textContent = data.aturan_denda.keterangan;
     const contoh = data.mobil.filter((m) => /Fortuner|Avanza|Brio/.test(m.nama));
