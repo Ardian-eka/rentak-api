@@ -232,6 +232,7 @@
           <label>Lama sewa (hari) <input type="number" id="f-lama" min="1" max="30" value="2"></label>
           <label class="cek-sopir"><input type="checkbox" id="f-sopir"> <span id="f-sopir-label">Pakai sopir</span></label>
           <label>Kode promo <select id="f-promo"></select></label>
+          <p class="catatan" id="f-syarat"></p>
         </div>
       </div>
     </div>
@@ -267,6 +268,9 @@
     const sisa = jam % 24;
     return hari * m.harga_per_hari + (sisa >= batas ? m.harga_per_hari : sisa * m.denda_per_jam);
   }
+
+  // Syarat promo hanya ada di teks; promo mobil listrik hanya untuk mobil listrik
+  const promoCocok = (p, m) => !/listrik/i.test(`${p.nama} ${p.deskripsi || ''}`) || m.bahan_bakar === 'Listrik';
 
   function lencana(status) {
     if (status === 'Tersedia') return '<span class="lencana">Tersedia</span>';
@@ -328,7 +332,7 @@
 
     el('promo').innerHTML = data.promo.length ? data.promo.map((p) => `
       <div class="promo"><b>${esc(p.kode)}</b> · diskon ${p.diskon_persen}%<br>
-      <span class="catatan">${esc(p.nama)} · berlaku s.d. ${tanggal(p.berlaku_sampai)}</span></div>`).join('')
+      <span class="catatan">${esc(p.nama)} · berlaku s.d. ${tanggal(p.berlaku_sampai)}${p.deskripsi ? `<br>${esc(p.deskripsi)}` : ''}</span></div>`).join('')
       : '<span class="catatan">Belum ada promo yang berlaku hari ini.</span>';
 
     el('jumlah-cabang').textContent = `${data.cabang.length} lokasi`;
@@ -347,6 +351,7 @@
     const promo = data.promo.find((p) => p.kode === el('f-promo').value);
     const mulai = el('f-mulai').value;
     const subtotal = (m.harga_per_hari + sopir) * lama;
+    el('f-syarat').textContent = promo && promo.deskripsi ? `Syarat: ${promo.deskripsi}` : '';
     let diskon = 0;
     let catatanPromo = '';
     if (promo) {
@@ -396,7 +401,7 @@
       baris('Telat 3 jam', rupiah(hitungDenda(m, 3))) +
       baris(`Telat ${batas} jam atau lebih`, `${rupiah(m.harga_per_hari)} (1 hari)`);
     el('f-sopir-label').textContent = `Pakai sopir (mulai ${rupiah(data.sopir_mulai_per_hari)}/hari)`;
-    el('f-promo').innerHTML = '<option value="">Tanpa promo</option>' + data.promo.map((p) => `<option value="${esc(p.kode)}">${esc(p.kode)} · ${p.diskon_persen}%</option>`).join('');
+    el('f-promo').innerHTML = '<option value="">Tanpa promo</option>' + data.promo.filter((p) => promoCocok(p, m)).map((p) => `<option value="${esc(p.kode)}">${esc(p.kode)} · ${p.diskon_persen}%</option>`).join('');
     if (!el('f-mulai').value) {
       const besok = new Date(Date.now() + 86400000);
       el('f-mulai').value = besok.toISOString().slice(0, 10);
