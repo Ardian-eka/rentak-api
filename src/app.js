@@ -9,6 +9,7 @@ const { createCrudRouter } = require('./resources/crudRouter');
 const resources = require('./resources');
 const authRoutes = require('./routes/auth');
 const galeriRoutes = require('./routes/galeri');
+const katalogRoutes = require('./routes/katalog');
 const { ok } = require('./utils/response');
 
 const app = express();
@@ -23,6 +24,7 @@ app.get(['/', '/api'], (req, res) => {
     nama: 'Rentak API',
     deskripsi: 'REST API penyewaan mobil untuk tugas besar Pemrograman Perangkat Bergerak',
     login: 'POST /api/auth/login',
+    katalog_publik: 'GET /api/katalog (tanpa token)',
     resource: resources.map(({ pemilik, def }) => ({ endpoint: `/api${def.path}`, pemilik })),
   });
 });
@@ -39,6 +41,9 @@ app.get('/api/health', async (req, res) => {
 });
 
 app.use('/api/auth', authRoutes);
+
+// Katalog untuk pelanggan: publik, tanpa token
+app.use('/api/katalog', katalogRoutes);
 
 // Semua resource butuh header Authorization: Bearer <token>
 app.use('/api/gambar', requireAuth, galeriRoutes);

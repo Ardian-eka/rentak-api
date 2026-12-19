@@ -4,7 +4,8 @@ REST API untuk aplikasi penyewaan mobil **Rentak**, dibuat sebagai backend tugas
 
 - **Teknologi:** Node.js, Express 5, PostgreSQL, JWT (Bearer token), bcrypt
 - **Hosting:** Vercel (serverless) + Neon (PostgreSQL)
-- **Aplikasi web (Flutter):** https://rentak-api.vercel.app
+- **Aplikasi web (Flutter, untuk admin):** https://rentak-api.vercel.app
+- **Katalog untuk pelanggan (tanpa login):** https://rentak-api.vercel.app/katalog
 - **Base URL:** `https://rentak-api.vercel.app/api` (cek: [/api/health](https://rentak-api.vercel.app/api/health))
 
 ## Anggota dan resource
@@ -90,6 +91,7 @@ Semua endpoint memakai format yang sama.
 |---|---|---|---|
 | GET | `/api` | Tidak | Info API dan daftar resource |
 | GET | `/api/health` | Tidak | Cek API dan database |
+| GET | `/api/katalog` | Tidak | Data publik untuk halaman katalog pelanggan: mobil (tanpa plat nomor), kategori, cabang (tanpa telepon), promo aktif, tarif sopir, aturan denda |
 | GET | `/api/gambar` | Ya | 24 foto mobil asli (Wikimedia Commons) beserta pembuat dan lisensinya, untuk dipilih di form |
 
 ### CRUD resource (semua butuh token)
